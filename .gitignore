@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.tgz
+*.zip
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.vscode/
+.idea/
+package-lock.json

@@ -1,0 +1,98 @@
+{
+  "name": "lintmux",
+  "version": "1.0.0",
+  "description": "Zero-dependency diagnostic hub, linter multiplexer, and MCP server for AI coding agents, CLIs, and CI pipelines",
+  "keywords": [
+    "linter",
+    "diagnostics",
+    "mcp",
+    "ai-agent",
+    "cli",
+    "sarif",
+    "typescript",
+    "eslint",
+    "biome",
+    "zero-dependency",
+    "code-quality",
+    "ci"
+  ],
+  "homepage": "https://github.com/sabtain05/lintmux#readme",
+  "bugs": {
+    "url": "https://github.com/sabtain05/lintmux/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sabtain05/lintmux.git"
+  },
+  "license": "MIT",
+  "author": "Sabtain Ali <sabtainalipk144@gmail.com>",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "bin": {
+    "lintmux": "./dist/esm/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./providers": {
+      "import": {
+        "types": "./dist/esm/providers/index.d.ts",
+        "default": "./dist/esm/providers/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/providers/index.d.ts",
+        "default": "./dist/cjs/providers/index.js"
+      }
+    },
+    "./reporters": {
+      "import": {
+        "types": "./dist/esm/reporters/index.d.ts",
+        "default": "./dist/esm/reporters/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/reporters/index.d.ts",
+        "default": "./dist/cjs/reporters/index.js"
+      }
+    },
+    "./mcp": {
+      "import": {
+        "types": "./dist/esm/mcp.d.ts",
+        "default": "./dist/esm/mcp.js"
+      },
+      "require": {
+        "types": "./dist/cjs/mcp.d.ts",
+        "default": "./dist/cjs/mcp.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/lintmux.test.mjs && node test/cjs-smoke.cjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
